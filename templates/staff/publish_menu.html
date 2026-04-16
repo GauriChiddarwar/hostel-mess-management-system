@@ -1,0 +1,62 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="menu-container">
+
+<h2 class="title">Publish Daily Menu</h2>
+
+<form method="POST" class="menu-form">
+
+<div class="form-group">
+<label>Select Date</label>
+<input type="date" name="date" required>
+</div>
+
+<!-- BREAKFAST -->
+<div class="meal-section">
+<h3>Breakfast</h3>
+
+<div id="breakfast-items"></div>
+
+<button type="button" onclick="addItem('breakfast')">
++ Add Item
+</button>
+
+</div>
+
+<!-- LUNCH -->
+<div class="meal-section">
+<h3>Lunch</h3>
+
+<div id="lunch-items"></div>
+
+<button type="button" onclick="addItem('lunch')">
++ Add Item
+</button>
+
+</div>
+
+<!-- DINNER -->
+<div class="meal-section">
+<h3>Dinner</h3>
+
+<div id="dinner-items"></div>
+
+<button type="button" onclick="addItem('dinner')">
++ Add Item
+</button>
+
+</div>
+
+<button type="submit" class="btn-publish">
+Publish Menu
+</button>
+
+</form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="rush-container">
+
+    <h2 class="rush-title">Mess Rush Monitoring</h2>
+
+    <!-- Display current date and time -->
+    <p class="current-time">
+        Current Date & Time: <strong>{{ current_time }}</strong>
+    </p>
+
+    <p class="current-rush">
+        Current Rush Level:
+        <span class="rush-current">{{ current }}</span>
+    </p>
+
+    <form method="POST">
+
+        <div class="rush-options">
+
+            <button type="submit" name="rush_level" value="Low Rush" class="rush-card low">
+                <span>🟢</span>
+                <h3>Low Rush</h3>
+                <p>Mess is free</p>
+            </button>
+
+            <button type="submit" name="rush_level" value="Moderate Rush" class="rush-card moderate">
+                <span>🟡</span>
+                <h3>Moderate Rush</h3>
+                <p>Some crowd</p>
+            </button>
+
+            <button type="submit" name="rush_level" value="High Rush" class="rush-card high">
+                <span>🔴</span>
+                <h3>High Rush</h3>
+                <p>Heavy crowd</p>
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

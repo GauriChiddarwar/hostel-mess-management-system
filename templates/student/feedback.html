@@ -1,0 +1,32 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="feedback-container">
+
+<h2> Meal Feedback</h2>
+
+<form method="POST" class="feedback-form">
+
+<label>Food Item</label>
+<input type="text" name="food" required>
+
+<label>Rating</label>
+<select name="rating">
+<option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+<option value="4">⭐⭐⭐⭐ Good</option>
+<option value="3">⭐⭐⭐ Average</option>
+<option value="2">⭐⭐ Poor</option>
+<option value="1">⭐ Very Bad</option>
+</select>
+
+<label>Comment</label>
+<textarea name="comment" placeholder="Write your feedback..."></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+{% endblock %}

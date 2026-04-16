@@ -1,0 +1,19 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="rush-status-container">
+
+<div class="rush-card">
+
+<h3>Current Mess Rush</h3>
+
+<p class="{{ level|lower|replace(' ','-') }}">
+{{ level }}
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="menu-container">
+    <h2>Tomorrow's Menu</h2>
+
+    {% if menu %}
+        {% for meal in menu %}
+        <div class="menu-section">
+
+            {% if meal.meal_type == "breakfast" %}
+                <h3>Breakfast</h3>
+            {% elif meal.meal_type == "lunch" %}
+                <h3>Lunch</h3>
+            {% elif meal.meal_type == "dinner" %}
+                <h3>Dinner</h3>
+            {% endif %}
+
+            <ul>
+                {% set items_list = meal['items'].split(',') if meal['items'] else [] %}
+                {% if items_list %}
+                    {% for item in items_list %}
+                        {% if item.strip() %}
+                            <li>{{ item.strip() }}</li>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <li>No items available</li>
+                {% endif %}
+            </ul>
+
+            <form method="POST" action="/student/menu/respond">
+                <input type="hidden" name="menu_id" value="{{ menu_id }}">
+                <input type="hidden" name="meal_type" value="{{ meal.meal_type }}">
+
+                <div class="response-buttons">
+                    <button name="response" value="eat" class="btn-eat">Will Eat</button>
+                    <button name="response" value="skip" class="btn-skip">Skip Meal</button>
+                </div>
+            </form>
+
+        </div>
+        <hr>
+        {% endfor %}
+    {% else %}
+        <p>No menu published yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

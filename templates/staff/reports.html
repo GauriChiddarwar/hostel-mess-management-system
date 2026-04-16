@@ -1,0 +1,64 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="menu-report-container">
+
+<h2 class="report-title">Published Menus</h2>
+
+<table class="menu-table">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Breakfast</th>
+<th>Lunch</th>
+<th>Dinner</th>
+<th>Responses (Eat / Skip)</th>
+<th>Prediction</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for r in reports %}
+
+<tr>
+
+<td>{{ r.menu[1] }}</td>
+
+<td>
+{% if r.menu[2] %}
+{{ r.menu[2] }}
+{% else %}
+<span class="not-available">Not Available</span>
+{% endif %}
+</td>
+
+<td>{{ r.menu[3] }}</td>
+
+<td>{{ r.menu[4] }}</td>
+
+<td>
+<strong>Breakfast:</strong> {{ r.breakfast_eat }} / {{ r.breakfast_skip }}<br>
+<strong>Lunch:</strong> {{ r.lunch_eat }} / {{ r.lunch_skip }}<br>
+<strong>Dinner:</strong> {{ r.dinner_eat }} / {{ r.dinner_skip }}
+</td>
+
+<td>
+<a href="/staff/food-waste/{{ r.menu[0] }}" class="prediction-btn">
+View Prediction
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

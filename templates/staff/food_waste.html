@@ -1,0 +1,87 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h2>Food Waste Prediction Dashboard</h2>
+
+<!-- TABLE -->
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Meal</th>
+            <th>Confirmed</th>
+            <th>Skipped</th>
+            <th>No Response</th>
+            <th>Estimated Extra</th>
+            <th>Expected Students</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for meal, counts in meal_results.items() %}
+        <tr>
+            <td>{{ meal.capitalize() }}</td>
+            <td style="background-color:#DFF2BF;">{{ counts['confirmed'] }}</td>
+            <td style="background-color:#FFBABA;">{{ counts['skipped'] }}</td>
+            <td style="background-color:#FEEFB3;">{{ counts['no_response'] }}</td>
+            <td>{{ counts['estimated_extra'] }}</td>
+            <td>{{ counts['expected_students'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- CHART -->
+<h3>Meal Response Chart</h3>
+<canvas id="wasteChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('wasteChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Breakfast', 'Lunch', 'Dinner'],
+        datasets: [
+            {
+                label: 'Confirmed',
+                data: [
+                    {{ meal_results['breakfast']['confirmed'] }},
+                    {{ meal_results['lunch']['confirmed'] }},
+                    {{ meal_results['dinner']['confirmed'] }}
+                ],
+                backgroundColor: '#4CAF50'
+            },
+            {
+                label: 'Skipped',
+                data: [
+                    {{ meal_results['breakfast']['skipped'] }},
+                    {{ meal_results['lunch']['skipped'] }},
+                    {{ meal_results['dinner']['skipped'] }}
+                ],
+                backgroundColor: '#F44336'
+            },
+            {
+                label: 'No Response',
+                data: [
+                    {{ meal_results['breakfast']['no_response'] }},
+                    {{ meal_results['lunch']['no_response'] }},
+                    {{ meal_results['dinner']['no_response'] }}
+                ],
+                backgroundColor: '#FFC107'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true }
+        },
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+{% endblock %}

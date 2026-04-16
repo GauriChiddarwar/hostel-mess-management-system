@@ -1,0 +1,36 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2 class="dashboard-title">Student Dashboard</h2>
+
+    <!-- Quote of the Day -->
+    <div class="quote-container" style="margin-bottom: 20px; padding: 10px; background-color: #f5f5f5; border-left: 4px solid #4CAF50;">
+        <h4>Quote of the Day:</h4>
+        <p>{{ quote }}</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <a href="/student/menu" class="dashboard-card">
+            <h3> View Menu</h3>
+            <p>Check today's mess menu</p>
+        </a>
+
+        <a href="/student/rush-status" class="dashboard-card">
+            <h3> Mess Rush Status</h3>
+            <p>Check current crowd in mess</p>
+        </a>
+
+        <a href="/student/feedback" class="dashboard-card">
+            <h3> Give Feedback</h3>
+            <p>Rate today's meal</p>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

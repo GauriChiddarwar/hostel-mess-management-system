@@ -1,0 +1,57 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Sign Up</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form id="signupForm" method="POST" action="{{ url_for('auth.signup') }}" novalidate>
+            
+            <!-- Student Inputs Only -->
+            <input type="text" name="student_name" id="student_name" placeholder="Full Name" required
+                   pattern="^[A-Za-z\s]{3,50}$"
+                   title="Full name must be 3-50 letters.">
+
+            <input type="text" name="mess_id" id="mess_id" placeholder="Mess ID" required
+                   pattern="^[A-Z]{2}\d{3,5}$"
+                   title="Mess ID must start with 2 uppercase letters followed by 3-5 digits.">
+
+            <input type="number" name="year" id="year" placeholder="Year" required
+                   min="1" max="5"
+                   title="Year must be between 1 and 5.">
+
+            <input type="text" name="branch" id="branch" placeholder="Branch" required
+                   pattern="^[A-Za-z\s]{2,20}$"
+                   title="Branch must be 2-20 letters.">
+
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    let form = e.target;
+
+    // Field Validations
+    for (let input of form.querySelectorAll("input")) {
+        if(!input.checkValidity()){
+            alert(input.title);
+            input.focus();
+            e.preventDefault();
+            return false;
+        }
+    }
+});
+</script>
+
+{% endblock %}

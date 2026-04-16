@@ -1,0 +1,59 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+
+            <label>Select Role</label>
+
+            <select name="role" id="roleSelect" onchange="toggleFields()">
+                <option value="student">Student</option>
+                <option value="staff">Mess Staff</option>
+            </select>
+
+            <!-- Student Login -->
+
+            <div id="studentField">
+                <input type="text" name="mess_id" placeholder="Enter Mess ID">
+            </div>
+
+            <!-- Staff Login -->
+
+            <div id="staffField" style="display:none;">
+                <input type="text" name="staff_id" placeholder="Enter Staff ID">
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleFields(){
+
+    let role = document.getElementById("roleSelect").value;
+
+    if(role === "student"){
+        document.getElementById("studentField").style.display = "block";
+        document.getElementById("staffField").style.display = "none";
+    }
+    else{
+        document.getElementById("studentField").style.display = "none";
+        document.getElementById("staffField").style.display = "block";
+    }
+
+}
+
+</script>
+
+{% endblock %}
